@@ -3,29 +3,13 @@ Feature: Register
   Scenario Outline: Register successfully all details
     Given I have started <browser> browser
     And I am on "C:\Users\Milad Anaee\IdeaProjects\BddProject\src\Register\Register.html"
-    When I add all the details <lastname> <password2>
-    Then I should be registered
+    When I add all the details <lastname> <password2> <checked>
+    Then I should <assert> be registered <reason>
 
     Examples:
-    |browser| lastname | password2 |
-    |Chrome | "Hej"    | "123451234" |
-    |Edge   | "Hej"    | "123451234" |
-
-  Scenario: Register with passwords not matching
-    Given I have started Chrome browser
-    And I am on "C:\Users\Milad Anaee\IdeaProjects\BddProject\src\Register\Register.html"
-    When I add details but not same password "12345"
-    Then I should get an error message on password
-
-  Scenario: Register without checking terms
-    Given I have started Edge browser
-    And I am on "C:\Users\Milad Anaee\IdeaProjects\BddProject\src\Register\Register.html"
-    When I add details but dont check terms
-    Then I should get an error message on terms
-
-  Scenario: Register without lastname
-    Given I have started Chrome browser
-    And I am on "C:\Users\Milad Anaee\IdeaProjects\BddProject\src\Register\Register.html"
-    When I add details without lastname ""
-    Then I should get an error message on lastname
+    |browser| lastname | password2 | checked | assert | reason |
+    |Chrome | "Hej"    | "123451234" | 1 |  successfully |   no      |
+    |Edge   | "Hej"    | "123451234" | 0 | not      |     terms      |
+    |Chrome   | "Hej"    | "12345" | 1 |  not      |      password      |
+    |Edge   | ""    | "123451234" | 1 |   not      |     lastname         |
 

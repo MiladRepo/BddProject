@@ -40,20 +40,20 @@ public class RegisterStepDefs {
         driver.get(url);
     }
 
-    @When("I add all the details")
-    public void i_add_all_details() throws InterruptedException {
+    @When("I add all the details {string} {string}")
+    public void i_add_all_details(String lastname, String password2) throws InterruptedException {
         fillForm();
-        driver.findElement(By.name("Surname")).sendKeys("Hej");
-        driver.findElement(By.id("signupunlicenced_confirmpassword")).sendKeys("123451234");
-        driver.findElement(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']")).click();
+        sendKeys(By.name("Surname"), lastname);
+        sendKeys(By.id("signupunlicenced_confirmpassword"), password2);
+        click(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']"));
         submit();
     }
 
-    @When("I add details but not same password")
-    public void iAddDetailsButNotSamePassword() throws InterruptedException {
+    @When("I add details but not same password {string}")
+    public void iAddDetailsButNotSamePassword(String password2) throws InterruptedException {
         fillForm();
-        driver.findElement(By.name("Surname")).sendKeys("Hej");
-        driver.findElement(By.id("signupunlicenced_confirmpassword")).sendKeys("12345");
+        sendKeys(By.name("Surname"), "Hej");
+        sendKeys(By.id("signupunlicenced_confirmpassword"), password2);
         click(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']"));
         submit();
     }
@@ -61,15 +61,16 @@ public class RegisterStepDefs {
     @When("I add details but dont check terms")
     public void iAddDetailsButDontCheckTerms() throws InterruptedException {
         fillForm();
-        driver.findElement(By.name("Surname")).sendKeys("Hej");
-        driver.findElement(By.id("signupunlicenced_confirmpassword")).sendKeys("123451234");
+        sendKeys(By.name("Surname"), "Hej");
+        sendKeys(By.id("signupunlicenced_confirmpassword"), "123451234");
         submit();
     }
 
-    @When("I add details without lastname")
-    public void iAddDetailsWithoutLastname() throws InterruptedException {
+    @When("I add details without lastname {string}")
+    public void iAddDetailsWithoutLastname(String lastname) throws InterruptedException {
         fillForm();
-        driver.findElement(By.id("signupunlicenced_confirmpassword")).sendKeys("123451234");
+        sendKeys(By.name("Surname"), lastname);
+        sendKeys(By.id("signupunlicenced_confirmpassword"), "123451234");
         click(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']"));
         submit();
     }
@@ -103,11 +104,11 @@ public class RegisterStepDefs {
     }
 
     private void fillForm(){
-        driver.findElement(By.className("custom-date")).sendKeys("27/02/1992");
-        driver.findElement(By.name("Forename")).sendKeys("Hej");
-        driver.findElement(By.name("EmailAddress")).sendKeys("Hej@mail.se");
-        driver.findElement(By.name("ConfirmEmailAddress")).sendKeys("Hej@mail.se");
-        driver.findElement(By.id("signupunlicenced_password")).sendKeys("123451234");
+        sendKeys(By.className("custom-date"), "27/02/1992");
+        sendKeys(By.name("Forename"), "Hej");
+        sendKeys(By.name("EmailAddress"), "Hej@mail.se");
+        sendKeys(By.name("ConfirmEmailAddress"), "Hej@mail.se");
+        sendKeys(By.id("signupunlicenced_password"), "123451234");
         click(By.cssSelector("[for='signup_basketballrole_18']"));
         click(By.cssSelector("[for='sign_up_25']"));
         click(By.cssSelector("[for='sign_up_26']"));
@@ -117,8 +118,13 @@ public class RegisterStepDefs {
         Thread.sleep(2000);
     }
 
-    private void click(By element){
-        new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.elementToBeClickable(element));
-        driver.findElement(element).click();
+    private void click(By by){
+        new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.elementToBeClickable(by));
+        driver.findElement(by).click();
+    }
+
+    private void sendKeys(By by, String keys){
+        new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.elementToBeClickable(by));
+        driver.findElement(by).sendKeys(keys);
     }
 }

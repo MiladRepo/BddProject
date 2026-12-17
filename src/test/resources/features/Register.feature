@@ -18,7 +18,7 @@ Feature: Register
     Then I should get an error message on password
 
   Scenario: Register without checking terms
-    Given I have started Chrome browser
+    Given I have started Edge browser
     And I am on "C:\Users\Milad Anaee\IdeaProjects\BddProject\src\Register\Register.html"
     When I add details but dont check terms
     Then I should get an error message on terms

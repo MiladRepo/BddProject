@@ -16,7 +16,7 @@ import java.time.Duration;
 
 import static org.junit.Assert.assertEquals;
 
-public class Demo {
+public class RegisterStepDefs {
     private static WebDriver driver;
 
     @After
@@ -35,9 +35,11 @@ public class Demo {
     }
     
     @And("I am on {string}")
-    public void i_am_on(String string) {
-        driver.get("C:\\Users\\Milad Anaee\\IdeaProjects\\BddProject\\src\\Register\\Register.html");
+    public void i_am_on(String url) {
+        driver.manage().window().maximize();
+        driver.get(url);
     }
+
     @When("I add all the details")
     public void i_add_all_details() throws InterruptedException {
         fillForm();
@@ -48,7 +50,7 @@ public class Demo {
     }
 
     @When("I add details but not same password")
-    public void iAddDetailsButNotSamePassword() {
+    public void iAddDetailsButNotSamePassword() throws InterruptedException {
         fillForm();
         driver.findElement(By.name("Surname")).sendKeys("Hej");
         driver.findElement(By.id("signupunlicenced_confirmpassword")).sendKeys("12345");
@@ -57,7 +59,7 @@ public class Demo {
     }
 
     @When("I add details but dont check terms")
-    public void iAddDetailsButDontCheckTerms() {
+    public void iAddDetailsButDontCheckTerms() throws InterruptedException {
         fillForm();
         driver.findElement(By.name("Surname")).sendKeys("Hej");
         driver.findElement(By.id("signupunlicenced_confirmpassword")).sendKeys("123451234");
@@ -65,7 +67,7 @@ public class Demo {
     }
 
     @When("I add details without lastname")
-    public void iAddDetailsWithoutLastname() {
+    public void iAddDetailsWithoutLastname() throws InterruptedException {
         fillForm();
         driver.findElement(By.id("signupunlicenced_confirmpassword")).sendKeys("123451234");
         click(By.cssSelector("[for='fanmembersignup_agreetocodeofethicsandconduct']"));
@@ -110,8 +112,9 @@ public class Demo {
         click(By.cssSelector("[for='sign_up_25']"));
         click(By.cssSelector("[for='sign_up_26']"));
     }
-    private void submit(){
+    private void submit() throws InterruptedException {
         driver.findElement(By.cssSelector("#fanmembersignup_agreetocodeofethicsandconduct")).submit();
+        Thread.sleep(2000);
     }
 
     private void click(By element){
